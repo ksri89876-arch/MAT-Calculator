@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAT MCQ Calculator</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Segoe UI,sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#dff6f5,#e8f5e9,#f1f8ff);
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:450px;
+      background:#fff;
+      border-radius:25px;
+      padding:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      border:2px solid #c8f0e7;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .title h1{
+      color:#0a7c66;
+      font-size:2rem;
+      margin-bottom:8px;
+    }
+
+    .title p{
+      color:#666;
+      font-size:14px;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#155e63;
+      font-weight:600;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:2px solid #d6f5ef;
+      font-size:16px;
+      outline:none;
+    }
+
+    input:focus{
+      border-color:#19a68c;
+      box-shadow:0 0 10px rgba(25,166,140,0.2);
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#19a68c,#0f8b72);
+      color:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    .result{
+      margin-top:25px;
+      background:#f4fffd;
+      border:2px dashed #1ca38d;
+      border-radius:18px;
+      padding:20px;
+      display:none;
+    }
+
+    .result h2{
+      color:#0b7b65;
+      margin-bottom:15px;
+      text-align:center;
+    }
+
+    .result p{
+      font-size:17px;
+      margin:8px 0;
+      color:#333;
+    }
+
+    .highlight{
+      color:#0f8b72;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="title">
+      <h1>🩺 MAT MCQ Calculator</h1>
+      <p>Medical Admission Test Score Calculator</p>
+    </div>
+
+    <div class="input-group">
+      <label>Exam Name</label>
+      <input type="text" id="examName" placeholder="Enter exam name">
+    </div>
+
+    <div class="input-group">
+      <label>Total Questions</label>
+      <input type="number" id="totalQuestions" placeholder="Enter total questions">
+    </div>
+
+    <div class="input-group">
+      <label>Correct</label>
+      <input type="number" id="correct" placeholder="Enter correct answers">
+    </div>
+
+    <div class="input-group">
+      <label>Wrong</label>
+      <input type="number" id="wrong" placeholder="Enter wrong answers">
+    </div>
+
+    <div class="input-group">
+      <label>Skip</label>
+      <input type="number" id="skip" placeholder="Enter skipped questions">
+    </div>
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div class="result" id="resultBox">
+
+      <h2>📊 Your Performance</h2>
+
+      <p><strong>Exam:</strong> <span class="highlight" id="showExam"></span></p>
+      <p><strong>Correct:</strong> <span class="highlight" id="resCorrect"></span></p>
+      <p><strong>Wrong:</strong> <span class="highlight" id="resWrong"></span></p>
+      <p><strong>Skip:</strong> <span class="highlight" id="resSkip"></span></p>
+      <p><strong>Negative:</strong> <span class="highlight" id="resNegative"></span></p>
+      <p><strong>Score:</strong> <span class="highlight" id="resScore"></span></p>
+      <p><strong>Percentage:</strong> <span class="highlight" id="resPercentage"></span></p>
+
+    </div>
+
+  </div>
+
+  <script>
+    function calculateResult(){
+
+      const examName = document.getElementById("examName").value;
+      const totalQuestions = parseFloat(document.getElementById("totalQuestions").value);
+      const correct = parseFloat(document.getElementById("correct").value);
+      const wrong = parseFloat(document.getElementById("wrong").value);
+      const skip = parseFloat(document.getElementById("skip").value);
+
+      if(isNaN(totalQuestions) || isNaN(correct) || isNaN(wrong) || isNaN(skip)){
+        alert("Please fill all fields correctly!");
+        return;
+      }
+
+      if(correct + wrong + skip > totalQuestions){
+        alert("Total cannot exceed questions!");
+        return;
+      }
+
+      const negative = wrong * 0.25;
+      const score = correct - negative;
+      const percentage = ((score / totalQuestions) * 100).toFixed(2);
+
+      document.getElementById("showExam").innerText = examName || "MAT Exam";
+      document.getElementById("resCorrect").innerText = correct;
+      document.getElementById("resWrong").innerText = wrong;
+      document.getElementById("resSkip").innerText = skip;
+      document.getElementById("resNegative").innerText = negative.toFixed(2);
+      document.getElementById("resScore").innerText = score.toFixed(2);
+      document.getElementById("resPercentage").innerText = percentage + "%";
+
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
